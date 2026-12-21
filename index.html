@@ -5,13 +5,18 @@
 <title>Monirul Islam — Senior Graphic Designer</title>
 <meta name="claude:search" content="Personal portfolio of Monirul Islam, a senior graphic designer. Scroll through about, skills, experience, work disciplines, education and contact details. Colorful, minimal design with a teal, coral and sunny-yellow palette, similar to a designer resume site.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Monirul Islam — Senior Graphic Designer.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="prog" id="prog"></div><div class="glow" id="glow"></div>
 <div class="wrap">
 <nav><a class="logo" href="#top">monirul<i>.</i></a>
-<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul></nav>
+<ul><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul><div class="nr"><button class="tgl" id="tgl" aria-label="Toggle light or dark theme">◐</button><button class="menu" id="menu" aria-label="Open menu">☰</button></div></nav>
 
 <header class="hero" id="top">
 <div>
@@ -26,6 +31,7 @@
 </header>
 </div>
 
+<div class="mq" aria-hidden="true"><div><span>Brand identity</span><span>Web &amp; UI/UX</span><span>Campaign banners</span><span>Social media</span><span>Print design</span><span>Packaging</span><span>Presentations</span><span>Brand identity</span><span>Web &amp; UI/UX</span><span>Campaign banners</span><span>Social media</span><span>Print design</span><span>Packaging</span><span>Presentations</span></div></div>
 <section id="about"><div class="wrap">
 <span class="tag">About me</span><h2>Detail-obsessed, deadline-friendly.</h2>
 <div class="about">
@@ -53,7 +59,7 @@
 <section id="experience"><div class="wrap">
 <span class="tag">Journey</span><h2>Where I’ve worked</h2>
 <div class="tl">
-<div class="job"><span class="when">Now</span><h3>Beauty House</h3><div class="m">Graphic &amp; Web Designer</div><p>Luxury beauty and fragrance retailer serving the US. I create the visuals behind the brand’s online store: campaign banners, promotions and product graphics.</p></div>
+<div class="job"><span class="when">Now</span><h3>Beauty House</h3><div class="m">Senior Graphic Designer</div><p>Luxury beauty and fragrance retailer serving the US. I create the visuals behind the brand’s online store: campaign banners, promotions and product graphics.</p></div>
 <div class="job"><span class="when">From 2022</span><h3>SkyLux Duty Free</h3><div class="m">Senior Graphic Designer</div><p>The first private duty free retailer at Dhaka International Airport.</p></div>
 <div class="job"><span class="when">2021–2022</span><h3>Bongo Technology Ltd.</h3><div class="m">Graphic &amp; UI Designer</div><p>A logistics automation and software solutions company in Uttara, Dhaka.</p></div>
 <div class="job"><span class="when">From 2021</span><h3>Order Design</h3><div class="m">Graphic &amp; Web UI Designer (remote)</div><p>A production-based IT company in Nikunja, Dhaka, where I design remotely.</p></div>
@@ -101,5 +107,24 @@
 </div></div>
 </div></section>
 <footer>© Monirul Islam · Designed with care <svg class="care" viewBox="0 0 24 24" aria-label="Clipping path and care icon" role="img"><path class="hp" d="M12 20.5C5 15.5 3 12 3 8.8A4.8 4.8 0 0 1 12 6.6 4.8 4.8 0 0 1 21 8.8c0 3.2-2 6.7-9 11.7z"/><path d="M12 6.6L16 3" class="hd"/><circle cx="16" cy="3" r="1.1"/><rect x="10.7" y="5.3" width="2.6" height="2.6"/><rect x="1.7" y="7.5" width="2.6" height="2.6"/><rect x="19.7" y="7.5" width="2.6" height="2.6"/><rect x="10.7" y="19.2" width="2.6" height="2.6"/></svg></footer>
+<script>
+(()=>{const d=document,r=d.documentElement,$=(s,c=d)=>[...c.querySelectorAll(s)];
+try{const t=localStorage.getItem('mi-theme');if(t)r.dataset.theme=t}catch(e){}
+d.getElementById('tgl').onclick=()=>{const n=r.dataset.theme==='light'?'dark':'light';r.dataset.theme=n;try{localStorage.setItem('mi-theme',n)}catch(e){}};
+const ul=d.querySelector('nav ul');d.getElementById('menu').onclick=()=>ul.classList.toggle('open');$('a',ul).forEach(a=>a.onclick=()=>ul.classList.remove('open'));
+const prog=d.getElementById('prog'),nav=d.querySelector('nav');
+const onS=()=>{const h=r.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%';nav.classList.toggle('sc',scrollY>20)};
+addEventListener('scroll',onS,{passive:true});onS();
+$('.stats b').forEach(b=>{const m=b.textContent.match(/(\d+)(\D*)/),n=+m[1],s=m[2];let t0;const f=t=>{t0=t0||t;const p=Math.min((t-t0)/1400,1);b.textContent=Math.round(n*(1-Math.pow(1-p,3)))+s;if(p<1)requestAnimationFrame(f)};b.textContent='0'+s;requestAnimationFrame(f)});
+$('.bar i').forEach(i=>{i.dataset.w=i.style.width;i.style.width='0'});
+$('.about>*,.skills>div,.job,.card,.two>div,.contact,section h2,.more,.learn').forEach(e=>{e.classList.add('rv');e.style.setProperty('--d',([...e.parentNode.children].indexOf(e)%6)*.08+'s')});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const e=en.target;io.unobserve(e);e.classList.add('in');$('.bar i',e).forEach(i=>setTimeout(()=>i.style.width=i.dataset.w,250));setTimeout(()=>e.classList.remove('rv','in'),1500)}),{threshold:.12});
+$('.rv').forEach(e=>io.observe(e));
+const links=$('nav ul a'),so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle('act',a.hash==='#'+en.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$('section[id]').forEach(s=>so.observe(s));
+const gl=d.getElementById('glow');addEventListener('pointermove',e=>{gl.style.opacity=1;gl.style.transform='translate('+(e.clientX-250)+'px,'+(e.clientY-250)+'px)'},{passive:true});
+if(matchMedia('(hover:hover)').matches)$('.card').forEach(c=>{c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform='perspective(800px) rotateX('+(-y*10)+'deg) rotateY('+(x*12)+'deg) translateY(-6px)'});c.addEventListener('pointerleave',()=>c.style.transform='')});
+})();
+</script>
 </body>
 </html>
